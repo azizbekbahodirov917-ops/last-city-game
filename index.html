@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101619" />
+    <meta name="description" content="Survive the infected city. Scavenge, fight, and call for extraction in LAST CITY." />
+    <title>LAST CITY — Survival</title>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Last City home"><span class="brand-mark">L</span><span>LAST<span class="brand-light"> CITY</span></span></a>
+      <div class="top-right"><span class="status-dot"></span><span id="world-status">SIGNAL LOST</span><span class="top-divider"></span><span id="clock">DAY 01 · 08:00</span></div>
+    </header>
+
+    <section class="hud" id="hud" aria-label="Survival status">
+      <div class="survivor-card">
+        <div class="avatar">▰</div><div><div class="eyebrow">SURVIVOR</div><div class="survivor-name">THE RUNNER <span id="level">LVL 01</span></div></div>
+      </div>
+      <div class="vitals">
+        <div class="vital-row"><span class="vital-icon health-icon">✚</span><div class="vital-label">HEALTH</div><div class="bar"><i id="health-fill" class="health-fill"></i></div><b id="health-value">100</b></div>
+        <div class="vital-row"><span class="vital-icon food-icon">◆</span><div class="vital-label">HUNGER</div><div class="bar"><i id="hunger-fill" class="hunger-fill"></i></div><b id="hunger-value">100</b></div>
+        <div class="vital-row"><span class="vital-icon water-icon">◉</span><div class="vital-label">THIRST</div><div class="bar"><i id="thirst-fill" class="thirst-fill"></i></div><b id="thirst-value">100</b></div>
+      </div>
+      <div class="objective-card"><div class="eyebrow"><span class="target-icon">⌖</span> PRIMARY OBJECTIVE</div><div class="objective-title">GET OUT OF THE CITY</div><div class="objective-copy" id="objective-copy">Scavenge <strong>5 scrap</strong> to repair the radio. Survive until night 3.</div><div class="objective-progress"><span id="scrap-progress">SCRAP 0 / 5</span><span id="day-progress">NIGHT 1 / 3</span></div></div>
+    </section>
+
+    <div class="right-rail"><div class="compass-card"><div class="eyebrow">CITY GRID</div><div class="compass">N<span class="compass-arrow">▲</span></div><div class="grid-coords" id="coords">SECTOR 04 · 12</div></div><div class="threat-card"><span class="threat-pulse"></span><span id="threat-text">THREAT LEVEL: LOW</span></div></div>
+
+    <div class="inventory" id="inventory">
+      <div class="inventory-heading">FIELD KIT <span>SCAVENGED</span></div>
+      <div class="slots">
+        <div class="slot active" data-slot="1"><span class="slot-key">1</span><span class="slot-icon">▤</span><span class="slot-name">WATER</span><span class="slot-count" id="water-count">0</span></div>
+        <div class="slot" data-slot="2"><span class="slot-key">2</span><span class="slot-icon food-slot">◈</span><span class="slot-name">RATIONS</span><span class="slot-count" id="food-count">0</span></div>
+        <div class="slot" data-slot="3"><span class="slot-key">3</span><span class="slot-icon med-slot">✚</span><span class="slot-name">MEDKIT</span><span class="slot-count" id="med-count">1</span></div>
+        <div class="slot material-slot"><span class="slot-icon scrap-slot">⬡</span><span class="slot-name">SCRAP</span><span class="slot-count" id="scrap-count">0</span></div>
+        <div class="slot material-slot"><span class="slot-icon wood-slot">⌁</span><span class="slot-name">WOOD</span><span class="slot-count" id="wood-count">0</span></div>
+      </div>
+      <div class="inventory-tip"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> USE ITEM <span>·</span> <kbd>E</kbd> SCAVENGE <span>·</span> <kbd>F</kbd> ATTACK</div>
+    </div>
+
+    <div id="prompt" class="interaction-prompt hidden"><span class="prompt-key">E</span><span id="prompt-text">SCAVENGE SUPPLIES</span></div>
+    <div id="toast" class="toast"></div>
+    <div class="damage-flash" id="damage-flash"></div>
+    <div class="crosshair"><span></span><i></i></div>
+
+    <div class="start-screen" id="start-screen">
+      <div class="start-backdrop"></div>
+      <div class="start-content">
+        <div class="edition"><span></span> A SURVIVAL EXPERIENCE <span></span></div>
+        <div class="title-lockup"><div class="title-small">THE WORLD ENDED.</div><h1>LAST<br /><em>CITY</em><b>®</b></h1></div>
+        <p class="intro">The streets belong to the dead now.<br />Scavenge what you can. Make it to the signal.</p>
+        <button id="start-button" class="primary-button">ENTER THE CITY <span>↗</span></button>
+        <div class="start-foot"><span>WASD <i>MOVE</i></span><span>F <i>MELEE</i></span><span>E <i>SCAVENGE</i></span><span>SHIFT <i>SPRINT</i></span></div>
+      </div>
+      <div class="start-coordinates">40° 43' 12.8" N<br />73° 59' 04.2" W</div>
+      <div class="start-stamp">NO<br />SAFE<br />ZONE</div>
+    </div>
+
+    <div class="end-screen hidden" id="end-screen"><div class="end-panel"><div class="eyebrow" id="end-kicker">SIGNAL ACQUIRED</div><h2 id="end-title">YOU MADE IT OUT.</h2><p id="end-copy">The city fades behind you. You are still alive.</p><div class="end-stats" id="end-stats"></div><button id="restart-button" class="primary-button">PLAY AGAIN <span>↻</span></button></div></div>
+    <div class="loading" id="loading"><span class="loading-mark">L</span><span>BUILDING THE CITY</span><i></i></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
